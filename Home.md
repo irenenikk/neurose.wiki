@@ -1,4 +1,7 @@
 # Welcome to the neurose wiki!
 
 ## Weekly reports 
-[Weekly report 1](Weekly-report-1)
+1. [Weekly report 1](Weekly-report-1)
+
+## Other documentation
+- [Specification](Specification-Document)
