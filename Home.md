@@ -6,4 +6,4 @@
 
 ## Other documentation
 - [Specification](Specification-Document)
-- [Notes about neural networks)(Notes)
+- [Notes about neural networks](Notes)
