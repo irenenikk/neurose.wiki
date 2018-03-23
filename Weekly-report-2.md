@@ -1,4 +1,4 @@
-## Weekly report 1
+## Weekly report 2
 
 ### Hours used: 8
 
