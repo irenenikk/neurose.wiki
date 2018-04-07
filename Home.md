@@ -6,5 +6,5 @@
 
 ## Other documentation
 - [Specification](Specification-Document)
-- [Notes about neural networks](Notes)
+- [Notes about training a neural network](Training-a-neural-network)
 - [Test coverage](https://htmlpreview.github.io/?https://github.com/irenenikk/neurose/blob/master/docs/test_coverage/index.html)
