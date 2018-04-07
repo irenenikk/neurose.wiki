@@ -1,4 +1,4 @@
-## Notes about Training a neural network:
+## Notes about training a neural network:
 
 ### The input:
 
