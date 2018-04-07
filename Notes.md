@@ -25,7 +25,7 @@ Given an __input__ and its true __label__
    - In one forward pass, the input is run through the network, which means multiplying it by weights, adding biases and passing the result through activation functions.
 
 2. `loss = label - output`
-   - Since we want to train the network, we have to know how wrong its predictions were. This can be done simply by defining the difference of the desired and actual output (as done here), or more commonly with a loss function, such as mean square loss or cross entropy, which is a more reliable
+   - Since we want to train the network, we have to know how wrong its predictions were. This can be done simply by defining the difference of the desired and actual output (as done here), or more commonly with a loss function, such as mean square loss or cross entropy, the last being a common choice in classification problems.
 
 3. `gradient = loss.backpropagate()`
    - Backpropagation is used to define how much each weight affects the output of the network.
