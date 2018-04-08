@@ -1,6 +1,6 @@
 ## Weekly report 3
 
-**Hours used: 10**
+### Hours used: 10
 
 I started questioning my previous forward propagation implementation, and simulated the matrix multiplications with pen-on-paper to be sure. I ended up updating the functionality a bit, and creating the final network class and a usage example. I also implemented a naive possibility to use batches, but it can and should probably be made in a more efficient way in the future.
 
