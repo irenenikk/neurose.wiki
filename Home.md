@@ -3,6 +3,7 @@
 ## Weekly reports 
 1. [Weekly report 1](Weekly-report-1)
 2. [Weekly report 2](Weekly-report-2)
+3. [Weekly report 3](Weekly-report-3)
 
 ## Other documentation
 - [Specification](Specification-Document)
