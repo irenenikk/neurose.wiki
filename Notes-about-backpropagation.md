@@ -12,8 +12,26 @@ For example consider the following figure:
 
 The value of the derivative at point `w_i` is going to be a negative number, since the curve is descending there. At that point, the local minimum we want to reach is to our right, and so we want to take a step to the right i.e. the positive direction. If the derivative were to be positive, and the loss function rising, we want to go to the left to minimize the loss function.
 
-So we need backpropagation to define `d_i` for each weight `w_i`, which means derivating a bunch. That's all fine and dandy and surprisingly intuitive, but how is it implemented?
+So we need backpropagation to define `d_i` for each weight `w_i`, which means deriving a bunch. That's all fine and dandy and surprisingly intuitive, but how is it implemented?
 
 The answer is rather mathematical. Basically we use [the chain rule](https://en.wikipedia.org/wiki/Chain_rule) to divide the derivative into pieces we know.
 
-// TO BE COMPLETED
+You can read the calculations [here](https://github.com/irenenikk/neurose/blob/master/docs/pics/la.pdf).
+
+So the next question is, how is this done with batches and matrixes. First of all, when training in batches, the gradient used in upating the weights is the sum of all the gradients in a batch. This means that once whe have the errors and neuron outputs in matrices, we can just use matrix multiplication to get the sum of their products.
+
+Let's see what happens in the code in backpropagation:
+
+```python
+errors[-1] = self.loss_derivative * self.saved_activation_functions[-1].derivative(self.saved_inputs[-1])
+```
+
+This is the error base case. `self.loss_derivative` returns a vector of the size `(output dimension, batch size)`, `self.saved_inputs[-1]` a vector of the shape `(output dimension, batch size)`, and activation function does an operation on each of its elements. So `errors[-1]` is of the shape `(output dimension, batch size)`.
+
+```python
+for i in range(no_layers - 2, -1, -1):
+    errors[i] = np.dot(np.asarray(self.saved_weights[i].T), errors[i+1]) \
+                * self.saved_activation_functions[i].derivative(self.saved_inputs[i])
+```
+
+Next we iterate over other layers. This is a bit hard to formulate because there are no actual neurons in the code, just weights combining two layers. `self.saved_weights[i]` returns the weights on layer `i` (which here means they come after that layer, since the input layer doesn't have any weights) in the shape `(output dimension, input dimension)`.`errors[i+1]` returns the error of the next layer. In order to be able to multiply weights with the error of shape `(output dimension, batch size)` we need to transpose the weights. `self.saved_inputs[i]` means the inputs of the neurons of the layer, e.g. weights of layer `i` multiplied by the input of that layer. 
