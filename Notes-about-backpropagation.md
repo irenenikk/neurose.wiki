@@ -35,3 +35,5 @@ for i in range(no_layers - 2, -1, -1):
 ```
 
 Next we iterate over other layers. This is a bit hard to formulate because there are no actual neurons in the code, just weights combining two layers. `self.saved_weights[i]` returns the weights on layer `i` (which here means they come after that layer, since the input layer doesn't have any weights) in the shape `(output dimension, input dimension)`.`errors[i+1]` returns the error of the next layer. In order to be able to multiply weights with the error of shape `(output dimension, batch size)` we need to transpose the weights. `self.saved_inputs[i]` means the inputs of the neurons of the layer, e.g. weights of layer `i` multiplied by the input of that layer. 
+
+At the moment my code has a bug, so the above should be taken with a grain of salt, and I'll update this once I've hopefully solved the problem.
