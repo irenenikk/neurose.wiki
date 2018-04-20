@@ -1,0 +1,9 @@
+## Weekly report 5
+
+### Hours used: 8
+
+This was a lousy week. The little time I had I spent debugging why my network still doesn't work, without finding out the reason.
+
+Apparently the old example problem was not a good architecture (xor with relu as activation and mse as loss function), so I changed it to linear regression. I read some pytorch [source](https://github.com/pytorch/pytorch/blob/master/torch/nn/modules/linear.py#L55:18) [code](https://github.com/pytorch/pytorch/blob/master/torch/nn/functional.py#L986:44) as I suspected that the problem might lie in my forward pass. It turned out I had implemented the forward pass a bit differently then they had, but after simulating the differences I still hadn't found what was wrong with my code. Their way certainly requires less transposing. 
+
+I also toyed with testing forward and backward pass with pytorch, but didn't finish it.
