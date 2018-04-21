@@ -31,6 +31,7 @@ This is the error base case. `self.loss_derivative` returns a vector of the size
 ```
 self.loss_derivative = self.loss.derivative(predictions, labels)
 ```
+Next we iterate over other layers.
 
 ```python
 for i in range(no_layers - 2, -1, -1):
@@ -38,7 +39,7 @@ for i in range(no_layers - 2, -1, -1):
                 * self.saved_activation_functions[i].derivative(self.saved_inputs[i])
 ```
 
-Next we iterate over other layers. This is a bit hard to formulate because there are no actual neurons in the code, just weights combining two layers. `self.saved_weights[i]` returns the weights on layer `i` in the shape `(output dimension, input dimension)`.`errors[i+1]` returns the error of the next layer. `self.saved_inputs[i]` means the inputs of the neurons of the layer, e.g. weights of layer `i` multiplied by the input of that layer (which is the output of the previous layer). We iterate "backwards", starting from the layer before the last, ending in the first. In the end, `errors[i]` contains the error of the layer `i`.
+This is a bit hard to formulate because there are no actual neurons in the code, just weights combining two layers. `self.saved_weights[i]` returns the weights on layer `i` in the shape `(output dimension, input dimension)`.`errors[i+1]` returns the error of the next layer. `self.saved_inputs[i]` means the inputs of the neurons of the layer, e.g. weights of layer `i` multiplied by the input of that layer (which is the output of the previous layer). We iterate "backwards", starting from the layer before the last, ending in the first. In the end, `errors[i]` contains the error of the layer `i`.
 
 ### The code used to have a bug
 
