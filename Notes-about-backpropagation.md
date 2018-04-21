@@ -23,17 +23,27 @@ So the next question is, how is this done with batches and matrixes. First of al
 Let's see what happens in the code in backpropagation:
 
 ```python
-errors[-1] = self.loss_derivative * self.saved_activation_functions[-1].derivative(self.saved_inputs[-1])
+errors[-1] = self.loss_derivative
 ```
 
-This is the error base case. `self.loss_derivative` returns a vector of the size `(output dimension, batch size)`, `self.saved_inputs[-1]` a vector of the shape `(output dimension, batch size)`, and activation function does an operation on each of its elements. So `errors[-1]` is of the shape `(output dimension, batch size)`.
+This is the error base case. `self.loss_derivative` returns a vector of the size `(batch size, output_dimension)`. It's the derivative of the loss function with regards to the output of the network. `loss_derivative` is calculated at the same time as loss with
+
+```
+self.loss_derivative = self.loss.derivative(predictions, labels)
+```
 
 ```python
 for i in range(no_layers - 2, -1, -1):
-    errors[i] = np.dot(np.asarray(self.saved_weights[i].T), errors[i+1]) \
+    errors[i] = np.dot(np.asarray(self.saved_weights[i]), errors[i+1]) \
                 * self.saved_activation_functions[i].derivative(self.saved_inputs[i])
 ```
 
-Next we iterate over other layers. This is a bit hard to formulate because there are no actual neurons in the code, just weights combining two layers. `self.saved_weights[i]` returns the weights on layer `i` (which here means they come after that layer, since the input layer doesn't have any weights) in the shape `(output dimension, input dimension)`.`errors[i+1]` returns the error of the next layer. In order to be able to multiply weights with the error of shape `(output dimension, batch size)` we need to transpose the weights. `self.saved_inputs[i]` means the inputs of the neurons of the layer, e.g. weights of layer `i` multiplied by the input of that layer. 
+Next we iterate over other layers. This is a bit hard to formulate because there are no actual neurons in the code, just weights combining two layers. `self.saved_weights[i]` returns the weights on layer `i` in the shape `(output dimension, input dimension)`.`errors[i+1]` returns the error of the next layer. `self.saved_inputs[i]` means the inputs of the neurons of the layer, e.g. weights of layer `i` multiplied by the input of that layer (which is the output of the previous layer). We iterate "backwards", starting from the layer before the last, ending in the first. In the end, `errors[i]` contains the error of the layer `i`.
 
-At the moment my code has a bug, so the above should be taken with a grain of salt, and I'll update this once I've hopefully solved the problem.
+### The code used to have a bug
+
+which was actually caused by a mistake in forward propagation. In addition, I was mixing [these](https://sudeepraja.github.io/Neural/) [two](http://briandolhansky.com/blog/2014/10/30/artificial-neural-networks-matrix-form-part-5) sites as sources, and ended up multiplying the error of the output layer with the derivative of its activation function twice (in the base case and in the loop). I also transposed the input of the whole network before passing it to the layers, which resulted in shape problems in backpropagation (the inputs were saved in the transposed state even though in backpropagation they weren't supposed to be like that). So the problem was that the previous forward pass did give similar outputs as pytorch in my tests, but the saved inputs behaved differently in backpropagation, as the inputs were transposed under the hood. I got it working by slowly going through [this tutorial with code](http://briandolhansky.com/blog/2014/10/30/artificial-neural-networks-matrix-form-part-5)(my bacpropagation is not identical, but gives similiar results with pytorch, and the tutorial gave me an idea about the correct shapes of the matrices), and by altering my forward pass to be the same as pytorch's (tested with outputs).
+
+TL;DR:
+For a long time, things were the correct shape and size, but didn't work as intended.
+
