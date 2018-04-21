@@ -8,8 +8,10 @@ Apparently the old example problem was not a good architecture (xor with relu as
 
 I also toyed with testing forward and backward pass with pytorch, but didn't finish it.
 
-// EDIT the next day:
+### // the next day:
 
 What do you know, the neural network seems to be working now. It can overfit to a simple linear regression problem. There is still a weird bug where it starts going to the wrong direction right from the beginning, and ends up spitting out nans and infs because the distance between the neural network's output and the desired output are too far apart, and so the derivative of the loss function ens up as `infinity`. 
+
+The problem was actually with both forward pass and backpropagation. Things were the right shape, but didn't do what they were supposed to. I transposed too much and tested too little. Managing to use pytorch for testing got me on the right track. I corrected the backpropagation notes, and wrote a bit about my bug there.
 
 The next step is backpropagating biases and implementing cross entropy loss. Finally, I should implement all the matrix operations used.
