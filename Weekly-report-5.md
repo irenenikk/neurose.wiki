@@ -7,3 +7,9 @@ This was a lousy week. The little time I had I spent debugging why my network st
 Apparently the old example problem was not a good architecture (xor with relu as activation and mse as loss function), so I changed it to linear regression. I read some pytorch [source](https://github.com/pytorch/pytorch/blob/master/torch/nn/modules/linear.py#L55:18) [code](https://github.com/pytorch/pytorch/blob/master/torch/nn/functional.py#L986:44) as I suspected that the problem might lie in my forward pass. It turned out I had implemented the forward pass a bit differently then they had, but after simulating the differences I still hadn't found what was wrong with my code. Their way certainly requires less transposing. 
 
 I also toyed with testing forward and backward pass with pytorch, but didn't finish it.
+
+// EDIT the next day:
+
+What do you know, the neural network seems to be working now. It can overfit to a simple linear regression problem. There is still a weird bug where it starts going to the wrong direction right from the beginning, and ends up spitting out nans and infs because the distance between the neural network's output and the desired output are too far apart, and so the derivative of the loss function ens up as `infinity`. 
+
+The next step is backpropagating biases and implementing cross entropy loss. Finally, I should implement all the matrix operations used.
