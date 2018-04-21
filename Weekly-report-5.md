@@ -14,4 +14,4 @@ What do you know, the neural network seems to be working now. It can overfit to 
 
 The problem was actually with both forward pass and backpropagation. Things were the right shape, but didn't do what they were supposed to. I transposed too much and tested too little. Managing to use pytorch for testing got me on the right track. I corrected the backpropagation notes, and wrote a bit about my bug there.
 
-The next step is backpropagating biases and implementing cross entropy loss. If I have time I'll implement all the matrix operations used.
+The next step is backpropagating biases and implementing cross entropy loss. If I have time I'll implement some of the matrix operations used.
