@@ -26,6 +26,8 @@ In this project I decided to focus on the functionality of the network, and so f
 I use the following operations provided by numpy:
 - Matrix multiplication
 - Transposing
+- Summing the elements on a specific row in a matrix
+- Calculating the shape of a matrix
 - Matrix addition/substraction
 - Doing the operation e^x on each cell x on a matrix
 - Calculating the Euclidean distance between vectors
