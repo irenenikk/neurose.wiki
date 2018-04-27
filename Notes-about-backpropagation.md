@@ -29,7 +29,7 @@ errors[-1] = self.loss_derivative
 This is the error base case. `self.loss_derivative` returns a vector of the size `(batch size, output_dimension)`. It's the derivative of the loss function with regards to the output of the network. `loss_derivative` is calculated at the same time as loss with
 
 ```
-self.loss_derivative = self.loss.derivative(predictions, labels)
+        errors[-1] = self.loss_derivative * self.saved_activation_functions[-1].derivative(self.saved_inputs[-1])
 ```
 Next we iterate over other layers.
 
