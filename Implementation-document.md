@@ -27,7 +27,7 @@ I use the following operations provided by numpy:
 - Matrix multiplication
 - Transposing
 - Matrix addition/substraction
-- Doing the operation e^x one each cell x on a matrix
+- Doing the operation e^x on each cell x on a matrix
 - Calculating the Euclidean distance between vectors
 
 ## TODO
