@@ -16,7 +16,7 @@ So we need backpropagation to define `d_i` for each weight `w_i`, which means de
 
 The answer is rather mathematical. Basically we use [the chain rule](https://en.wikipedia.org/wiki/Chain_rule) to divide the derivative into pieces we know.
 
-You can read the calculations [here](https://github.com/irenenikk/neurose/blob/master/docs/pics/la.pdf).
+You can read the calculations [here](https://github.com/irenenikk/neurose/blob/master/docs/pics/backpropagation_calculations.pdf).
 
 So the next question is, how is this done with batches and matrixes. First of all, when training in batches, the gradient used in upating the weights is the sum of all the gradients in a batch. This means that once whe have the errors and neuron outputs in matrices, we can just use matrix multiplication to get the sum of their products.
 
