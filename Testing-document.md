@@ -14,6 +14,6 @@ Usually, the output of a neural network varies between passes, because the weigh
 
 First, equal networks are created with Neurose and Pytorch, and then a forward pass is run and the respective outputs compared. In backpropagation, the gradients used in weight update, as well as the updated weights and biases are compared to those of Pytorch as well. Backpropagation also tests the derivatives of the activation and loss functions, which I wasn't able to test any other way.
 
-The tests are done in two parts: with networks without activations, and then with networks using both ReLu and Sigmoid. This is mostly because I only found a bug in my backpropagation by adding activations to the networks, and so I decieded to separate the two cases in different tests. For now, the only useful thing, which is not tested is the Softmax function.
+The tests are done in two parts: with networks without activations, and then with networks using both ReLu and Sigmoid. This is mostly because I only found a bug in my backpropagation by adding activations to the networks, and so I decieded to separate the two cases in different tests. For now, the only useful thing, which is not tested, is the derivative of the Softmax function.
 
 I have learned to value tests during this project: already twice have I found a bug in the library, which would have been impossible to find without being able to compare the result to Pytorch.
