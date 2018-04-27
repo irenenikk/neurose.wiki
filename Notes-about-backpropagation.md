@@ -23,13 +23,13 @@ So the next question is, how is this done with batches and matrixes. First of al
 Let's see what happens in the code in backpropagation:
 
 ```python
-errors[-1] = self.loss_derivative
+        errors[-1] = self.loss_derivative * self.saved_activation_functions[-1].derivative(self.saved_inputs[-1])
 ```
 
 This is the error base case. `self.loss_derivative` returns a vector of the size `(batch size, output_dimension)`. It's the derivative of the loss function with regards to the output of the network. `loss_derivative` is calculated at the same time as loss with
 
 ```
-        errors[-1] = self.loss_derivative * self.saved_activation_functions[-1].derivative(self.saved_inputs[-1])
+        self.loss_derivative = self.loss.derivative(predictions, labels)
 ```
 Next we iterate over other layers.
 
