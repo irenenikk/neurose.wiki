@@ -1,10 +1,12 @@
 ## Notes about training a neural network:
 
+Neural networks are a powerful model for learning non-linear problem. One of their greatest assets is, that the creator of the model doesn't have to hand pick any features, but the model learns them itself. The network is trained in a supervised way: it is given an input, which it passes through itself providing an output. Then it's shown the desired output. The network then adjusts its own parameters in order to produce a more accurate result the next time. Neural networks vary in depth and width, but a rather simple one can get a long way.
+
 ### The input:
 
 Many parts of a network have inputs: the input of the whole network is the input of the first layer. Each layer has an input vector and an output vector consisting of the inputs of the neurons on that layer.
 
-The network goes through data in batches. Each batch is a (multi-dimensional) matrix, with rows consisting of data points. For example with a batch of size 5 with a data point being a vector of dimension 2, the network would take a 5x2 matrix as an input.
+The network goes through data in batches. Each batch is a matrix, with rows consisting of data points. For example with a batch of size 5 with a data point being a vector of dimension 2, the network would take a 5x2 matrix as an input.
 
 I'm implementing a fully connected network, which means that all neurons of a layer are connected to all the neurons of the previous layer. The sizes of the layers can (and often do) change.
 
