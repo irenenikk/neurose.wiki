@@ -8,7 +8,7 @@ There are some unit tests for the functions and layers, but the most valuable te
 
 ## What was tested
 
-We'll, _almost_ everything. I decided not to test some raisings of `ValueError`s (which need to be there since it's supposed to be a usable library after all), since I would have done that just to amp up the line coverage to 100% everywhere.
+Well, _almost_ everything. I decided not to test some raisings of `ValueError`s (which need to be there since it's supposed to be a usable library after all), since I would have done that just to amp up the line coverage to 100% everywhere.
 
 Usually, the output of a neural network varies between passes, because the weights are initialized randomly. However, once the weights are fixed, forward and backward passes are deterministic operations, since they're just a bunch of matrix multiplication and derivatives. They are both tested in `test_net`. 
 
