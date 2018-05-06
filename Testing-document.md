@@ -4,7 +4,7 @@
 
 The project is practically a Pytorch copy not only due to the lack of imagination by the creator, but also because this makes testing it so much easier.
 
-There are some "standalone" tests for example the layers, but the most valuable tests are definetely the "integration tests" in [test_net](https://github.com/irenenikk/neurose/blob/master/neurose/tests/test_net.py). There you can also see how similiar the APIs between Neurose and Pytorch are.
+There are some unit tests for the functions and layers, but the most valuable tests are definitely the "integration tests" in [test_net](https://github.com/irenenikk/neurose/blob/master/neurose/tests/test_net.py). There you can also see how similiar the APIs between Neurose and Pytorch are.
 
 ## What was tested
 
