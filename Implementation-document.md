@@ -109,5 +109,6 @@ with sigmoid as activation function
     with neurose, using an activation made the process -2.5281353423314075% slower
     with torch, using an activation made the process 78.43726325643338% slower
 ----------------------------------
+```
 
 The differences between the two seem small now, but with bigger networks they have a big effect.
