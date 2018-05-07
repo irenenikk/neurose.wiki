@@ -13,6 +13,7 @@
 - [Test coverage](https://htmlpreview.github.io/?https://github.com/irenenikk/neurose/blob/master/docs/test_coverage/index.html)
 - [Testing document](Testing-document)
 - [Implementation document](Implementation-document)
+- [Usage instructions](Usage-instructions)
 
 ## Useful notes
 - [Calculations](Calculations)
