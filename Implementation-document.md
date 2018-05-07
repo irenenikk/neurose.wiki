@@ -37,7 +37,7 @@ I use the following operations provided by numpy:
 You can run the comparison file yourself. It is called `pytorch_vs_neurose.py`.
 In the tests I built the same neural network using both neurose and pytorch, and compared the running time with different batch sizes. The neural network is almost the same as in the linear regressione example: it as an input layer of size 1, a hidden layer of size 5, and an output layer of size 1. The tests are run without an activation function, and then by applying Sigmoid on the hidden and output layers. 'Training cycle' refers to a the combination `reset parameters + forward pass + calculating loss + backpropagating weights and biases + update weights`, i.e. one epoch.
 
-We can see that unsuprisingly, neurose was slower than pytorch (even though I left matrix multiplication to numpy). Except for one batch size, Pytorch is faster than Neurose: with the batch size of 1 Neurose is actually faster than Pytorch. The bigger the batch, the bigger the difference gets. Naturally, using an activation function slows the process down (except with neurose on the biggest batch size).
+We can see that unsuprisingly, neurose was slower than pytorch (even though I left matrix multiplication to numpy). Except for one batch size, Pytorch is faster than Neurose: with the batch size of 1 Neurose is actually faster than Pytorch. The bigger the batch, the bigger the difference gets. Surprisingly, using an activation function didn't have as big an effect on neurose as it does on pytorch. This is probably due to some optimization in numpy, as the most demanding operation of the sigmoid function is `np.exp`.
 
 ```
 Using batch size of 1
