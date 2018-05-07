@@ -51,7 +51,9 @@ Going through one forward pass. The input is expected to be a numpy array of the
 output = example.forward(input)
 ```
 
-Calculating the loss for a single batch. The loss function is defined in initialization. Make sure that both `output` and `true_labels` are numpy arrays, output of shape `(batch_size, output_size)` and labels of shape `(batch_size,)`.
+Calculating the loss for a single batch. The loss function is defined in initialization. Make sure that both `output` and `true_labels` are numpy arrays, and that output is of shape `(batch_size, output_size)`.
+
+If you're using mean squeared error, the labels also have to be of shape `(batch_size, output_size)`. If you're using cross entropy loss, labels have to be of shape `(batch_size,)`.
 
 ```python
 loss = example.calculate_loss(network_output, true_labels)
