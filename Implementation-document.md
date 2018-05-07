@@ -11,10 +11,9 @@ The speed can be somewhat augmented by using matrices; however, in the naive cas
                 # i is column depth
                 for i in range(len(matrix1[row])):
                     a = matrix1[row][i]
-                    b = matrix2[i][col]
+                    b = matrix2[col][i]
                     sum += a*b
                 result[row][col] = sum
-        return result
 ```
 
 We can see, that matrix multiplication is O(n³) in the naive case as the multiplication is done for every row of the 1. matrix, we must access every column of the 2. matrix, as well as each cell in the first matrix. The procedure can be theoretically improved with Strassen algoritm, which however rarely works significantly better in the real world. In reality, the optimization is done on hardware level using, fast languages and a cache.
