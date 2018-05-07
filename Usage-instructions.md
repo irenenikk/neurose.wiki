@@ -29,7 +29,7 @@ class Example(Net):
 
 would result in the following neural network:
 
-![neural network example](https://github.com/irenenikk/neurose/tree/master/docs/pics/neural_network.png)
+![neural network example](https://github.com/irenenikk/neurose/blob/master/docs/pics/neural_network.png)
 
 ### Training with Neurose
 
