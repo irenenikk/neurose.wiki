@@ -1,18 +1,18 @@
 ## Notes about training a neural network:
 
-Neural networks are a powerful model for learning non-linear problem. One of their greatest assets is, that the creator of the model doesn't have to hand pick any features, but the model learns them itself. The network is trained in a supervised way: it is given an input, which it passes through itself providing an output. Then it's shown the desired output. The network then adjusts its own parameters in order to produce a more accurate result the next time. Neural networks vary in depth and width, but a rather simple one can get a long way.
+Neural networks are a powerful model for learning non-linear problems. One of their greatest assets is that the creator of the model doesn't have to hand pick any features like in most statistical methods, but the model learns them itself. 
+
+Neural networks are trained in a supervised way: a network is given an input, which it passes through itself providing an output. Then it's shown the desired output. The network then adjusts its own parameters based on the produced and desired outputs in order to produce a more accurate result on the next pass. Neural networks vary in depth and width, but a rather simple one can get a long way.
+
+Each layer in the network consists of three components: weights, biases and activation functions. Weights and biases are learned from the data, and activation functions are predefined. In short, after enough iterations, the weights and biases start extracting meaning from the data they're given. The input of a layer is multiplied with the weights of the layer, and summed the bias of each neuron. The result is then given to an activation function. A non-linear activation function allows solving more complicated problems.
 
 ### The input:
 
-Many parts of a network have inputs: the input of the whole network is the input of the first layer. Each layer has an input vector and an output vector consisting of the inputs of the neurons on that layer.
+The input of the whole network is the input of the first layer. Each layer produces an output vector, which is then given to the next layer. This is why the layer sizes have to match.
 
-The network goes through data in batches. Each batch is a matrix, with rows consisting of data points. For example with a batch of size 5 with a data point being a vector of dimension 2, the network would take a 5x2 matrix as an input.
+In practice, the network goes through data in batches as it is computationally efficient. Each batch is a matrix, with rows consisting of data points. For example with a batch of size 5 with a data point being a vector of dimension 2, the network would take a 5x2 matrix as an input.
 
 I'm implementing a fully connected network, which means that all neurons of a layer are connected to all the neurons of the previous layer. The sizes of the layers can (and often do) change.
-
-This also means that the input for each neuron on a layer is the sum of the weights connecting the neuron to the neurons of the previous layer times the activations of the neurons of the previous layer. The bias of a certain neuron is added to this sum Z. This is basically what the linear layer does.
-
-What makes deep learning and neural networks special is non-linearity, which allows solving more complicated problems. This can be acheived by using more complicated activation functions. In this case the output of a neuron is the sum Z given to the activation function.
 
 The size of the output of the network is the size of the output of the last layer.
 
