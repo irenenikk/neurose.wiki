@@ -20,3 +20,8 @@
 - [Notes about training a neural network](Training-a-neural-network)
 - [Notes about backpropagation](Notes-about-backpropagation)
 - [Notes about forward pass with matrices](About-forward-pass)
+
+## Ideas for the future
+- Convolutional layer (ongoing)
+- Batch normalisation layer
+- Dropout layer
