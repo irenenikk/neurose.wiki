@@ -24,4 +24,4 @@
 ## Ideas for the future
 - Convolutional layer (ongoing)
 - Batch normalisation layer
-- Dropout layer
+- Inverse dropout layer
