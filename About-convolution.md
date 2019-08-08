@@ -10,13 +10,17 @@ Sources:
 
 [Pytorch documentation](https://pytorch.org/docs/stable/nn.html)
 
-## Convolutional layer
+# Convolution
+
+In mathematics, convolution means the result of a signal affecting another one. It is often associated with blurring or smoothing input.
+
+# Convolutional layer
 
 Compute local correlations from imput using a fixed amount of filters. Includes learnable weights and biases.
 
 ## Parameter sharing
 
-In order to reduce the amount of parameters used, the same weights of the filter are used on the same column, or depth slice, of the image:
+In order to reduce the amount of parameters used, the same weights of the filter are used on the same depth column, or depth slice, of the image:
 
 
 With a filter of size `5x5`, and a stride of 2, the feature map of the first weight and bias would be calculated with:
@@ -44,7 +48,9 @@ V[0,1,1] = np.sum(X[:5,2:7,:] * W1) + b1 (example of going along y)
 V[2,3,1] = np.sum(X[4:9,6:11,:] * W1) + b1 (or along both)
 ```
 
-The weights of the filter are multiplied with a block of the input in an elementwise manner, and summed to one single number. The resulting numbers of all the dimensions of the input, calculated using the same weight tensor  (= parameter sharing), are summed together, and the bias is added lastly. Thus the filter weight vector must have the same third dimension as the input (usually three). The amount of distinct 
+The weights of the filter are multiplied with a block of the input in an elementwise manner, and summed to one single number. The resulting numbers of the first two dimensions of the input, which are calculated using the same weight tensor (= parameter sharing), are summed together, and the bias is added. Thus the third dimension of the filter weight must be the same size as the input's third dimension. 
+
+One usually defines `K` filters to use on an input image, each of them providing `D` weight matrices, when `D` is the depth of the input image. Each weight matrix is only used on its respective dimension. Also `K` biases are used.
 
 ## The stride
 
@@ -54,7 +60,19 @@ The stride defines how a filter is moved along the input image. Most popular val
 
 Adds zero valued cells to both sides of the input. Allows controlling the size of the output of the layer. When stride is 1, in order to keep the size of the output the same as the input, set padding to be (amount of neurons in conv layer - 1)/2.
 
-## Pooling layer
+# The whole thing can be implemented as one grand matrix multiplication
+
+But I still don't understand how.
+
+Let's assume the input image shape is `AxBxC`.
+
+All the possible blocks singled out by the filter are stretched to columns of size (A*B*C), creating a two dimensional matrix where each column is its own receptive field singled out by a filter both through width and length. Note that the process duplicates many of the values in the input.
+
+The same process is repeated to the three-dimensional weights of the filters.
+
+Finally, one can simply conduct `np.dot(stretched_conv, stretched_input)`, which can in turn be reshaped to acquire the appropriate output.
+
+# Pooling layer
 
 Reduce the amount of information passed on to the next layer.
 
