@@ -12,11 +12,19 @@ Sources:
 
 # Convolution
 
-In mathematics, convolution means the result of a signal affecting another one. It is often associated with blurring or smoothing input.
+In mathematics, convolution means the result of a signal affecting another one. It is often associated with blurring or smoothing input. 
 
 # Convolutional layer
 
-Compute local correlations from imput using a fixed amount of filters. Includes learnable weights and biases.
+Compute local correlations from input using a fixed amount of filters, who typically learn to detect different things from the input. The process includes learnable weights and biases. The amount of filters defines the depth of the layer, where all the neurons in the same depth column look at the same area of the input.
+
+### Some notation
+- F = receptive field = the amount of neurons a neuron receives input from = the size of one side of the kernel matrix (FxF)
+- W = input size = the size of the previous layer
+- S = the size of the stride
+- P = the size of the zero padding on one side. Set to P=(F−S)/2 in order to keep the same layer size.
+- The size of the output = (W−F+2P)/S+1. If this is not integer, the hyperparameters are invalid.
+
 
 ## Parameter sharing
 
