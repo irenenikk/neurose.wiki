@@ -25,6 +25,8 @@
 - Convolutional layer (ongoing)
 - Batch normalisation layer
 - Inverse dropout layer
+
+An example of implementing a droput layer:
 ```
 # from Standford CS231 materials
 p = 0.5 # probability of keeping a unit active. higher = less dropout
