@@ -28,7 +28,7 @@ Compute local correlations from input using a fixed amount of filters, who typic
 
 ## Parameter sharing
 
-In order to reduce the amount of parameters used, the same weights of the filter are used on the same depth column, or depth slice, of the image:
+In order to reduce the amount of parameters used, the same weights of the filter are used on the same depth column, or depth slice, of the image. In practice this means that the same filter pierces through all the channels of the input image.
 
 
 With a filter of size `5x5`, and a stride of 2, the feature map of the first weight and bias would be calculated with:
