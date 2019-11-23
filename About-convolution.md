@@ -68,9 +68,9 @@ The stride defines how a filter is moved along the input image. Most popular val
 
 Adds zero valued cells to both sides of the input. Allows controlling the size of the output of the layer. When stride is 1, in order to keep the size of the output the same as the input, set padding to be (amount of neurons in conv layer - 1)/2.
 
-# The whole thing can be implemented as one grand matrix multiplication
+# The whole thing 
 
-But I still don't understand how.
+can be implemented as one grand matrix multiplication, which is kind of cool.
 
 Let's assume the input image shape is `AxBxC`.
 
